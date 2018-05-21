@@ -28,62 +28,39 @@ If you're looking at being involved developing on or contributing to yum or any 
 
 === To pull anonymously from git do the following ===
 * yum:
-    {{{git clone }}}[http://yum.baseurl.org/gitweb?p=yum.git;a=shortlog git://yum.baseurl.org/yum.git]
-
-  * yum-utils:
-
-    {{{git clone }}}[http://yum.baseurl.org/gitweb?p=yum-utils.git;a=shortlog git://yum.baseurl.org/yum-utils.git]
-
-  * yum-metadata-parser:
-
-    {{{git clone }}}[http://yum.baseurl.org/gitweb?p=yum-metadata-parser.git;a=shortlog git://yum.baseurl.org/yum-metadata-parser.git]
-
-  * yum-updatesd:
-
-    {{{git clone }}}[http://yum.baseurl.org/gitweb?p=yum-updatesd.git;a=shortlog git://yum.baseurl.org/yum-updatesd.git]
-
-  * yum-docs:
-
-    {{{git clone }}}[http://yum.baseurl.org/gitweb?p=yum-docs.git;a=shortlog git://yum.baseurl.org/yum-docs.git]
+ git clone git://yum.baseurl.org/yum.git
+* yum-utils:
+ git clone git://yum.baseurl.org/yum-utils.git
+* yum-metadata-parser:
+ git clone git://yum.baseurl.org/yum-metadata-parser.git
+* yum-updatesd:
+ git clone git://yum.baseurl.org/yum-updatesd.git
+* yum-docs:
+ git clone git://yum.baseurl.org/yum-docs.git
 
 You can click the above git urls to look at a specific module, or use [http://yum.baseurl.org/gitweb/ GitWeb] to browse all git modules.
 
 === Commit Access ===
 
 If you have commit access you should use ssh. You can access the git trees via:
-
-  {{{git clone ssh://yum.baseurl.org/srv/projects/yum/git/$module_name.git}}}
-
+ git clone ssh://yum.baseurl.org/srv/projects/yum/git/$module_name.git
 ...however for pretty much everybody there is a very easy way to contribute:
-
-  1. Register to the yum-devel mailing list.
-
-  2. Install git-email package.
-
-  3. git config sendemail.to yum-devel@lists.baseurl.org
-
-  4. Create patches locally and then run "git send-email origin".
+# Register to the yum-devel mailing list.
+# Install git-email package.
+# git config sendemail.to yum-devel@lists.baseurl.org
+# Create patches locally and then run "git send-email origin".
 
 == Translation ==
 Use Transifex to submit translations to yum:
-
-{{{
-#!html
-<a target="_blank" style="text-decoration:none; color:black; font-size:66%" href="https://www.transifex.net/projects/p/yum/resource/3-2-x-po-yum-pot/" 
-title="See more information on Transifex.net">Top translations: yum » 3-2-x-po-yum-pot</a><br/>
-<img border="0" src="https://www.transifex.net/projects/p/yum/resource/3-2-x-po-yum-pot/chart/image_png"/><br/>
-<a target="_blank" href="https://www.transifex.net/"><img border="0" src="https://sw.transifex.net/9/static/charts/images/tx-logo-micro.png"/></a>
-}}}
+[https://www.transifex.net/projects/p/yum/resource/3-2-x-po-yum-pot Top translations: yum » 3-2-x-po-yum-pot]
 
 === Development Communication ===
-  * The [http://lists.baseurl.org/mailman/listinfo/yum-devel yum-devel mailing list] is available for talking about development.
-  * #yum on irc.freenode.org is a good place for discussing development.
-  * To keep an eye on commits to yum and yum-utils please subscribe to the [http://lists.baseurl.org/mailman/listinfo/yum-commits yum-commits mailing list]
-  * Look at the [YumFuture Yum Future page] for things we have planned.
+* The [http://lists.baseurl.org/mailman/listinfo/yum-devel yum-devel mailing list] is available for talking about development.
+* #yum on irc.freenode.org is a good place for discussing development.
+* To keep an eye on commits to yum and yum-utils please subscribe to the [http://lists.baseurl.org/mailman/listinfo/yum-commits yum-commits mailing list]
+* Look at the [[YumFuture|Yum Future page]] for things we have planned.
 
 === Developer Documentation/Examples ===
- * [wiki:YumCodeSnippets YumCodeSnippets] - simple examples that can get you started.
- * [wiki:5MinuteExamples Yum Programming in 5 minutes] - a tutorial to show you some of the innnerworkings of yum
- * [wiki:WritingYumPlugins WritingYumPlugins] - guide to writing yum plugins
-
-For a complete list of local wiki pages, see TitleIndex.
+* [[YumCodeSnippets|YumCodeSnippets]] - simple examples that can get you started.
+* [[5MinuteExamples|Yum Programming in 5 minutes]] - a tutorial to show you some of the innnerworkings of yum
+* [[WritingYumPlugins|WritingYumPlugins]] - guide to writing yum plugins
