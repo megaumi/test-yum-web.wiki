@@ -2,37 +2,32 @@
 Yum is an automatic updater and package installer/remover for rpm systems. It automatically computes dependencies and figures out what things should occur to install packages. It makes it easier to maintain groups of machines without having to manually update each one using rpm. Yum has a plugin interface for adding  simple features. Yum can also be used from other python programs via its module inteface.
 
 == Get Yum (3.4.3, or older versions) ==
-    * [http://yum.baseurl.org/download/3.4/yum-3.4.3.tar.gz Download yum-3.4.3.tar.gz]
-    * [wiki:releases See information on all yum (and related tools) releases]
+* [http://yum.baseurl.org/download/3.4/yum-3.4.3.tar.gz Download yum-3.4.3.tar.gz]
+* [[releases|See information on all yum (and related tools) releases]]
 
 == Get Help ==
- * Documentation: 
-     * [wiki:Faq FAQ]
-     * [wiki:Guides Yum Guides]
-     * [wiki:YumUtils] - explanation of what the various yum-utils and plugins do
- * The [http://lists.baseurl.org/mailman/listinfo/yum yum mailing list] is available for help with setup and use problems.
+* Documentation: 
+** [[Faq|FAQ]]
+** [[Guides|Yum Guides]]
+** [[YumUtils]] - explanation of what the various yum-utils and plugins do
+* The [http://lists.baseurl.org/mailman/listinfo/yum yum mailing list] is available for help with setup and use problems.
+* We keep the #yum irc channel on [irc://irc.freenode.org irc.freenode.org] for real time help with problems. Please remember to be patient, we're not always watching irc.
+* File a [https://bugzilla.redhat.com/enter_bug.cgi Bugzilla]
 
- * We keep the #yum irc channel on [irc://irc.freenode.org irc.freenode.org] for real time help with problems. Please remember to be 
-   patient, we're not always watching irc.
-  
- * File a [http://yum.baseurl.org/report Ticket]
-        
 == Get Involved ==
 If you're looking at being involved developing on or contributing to yum or any of the related tools.
-
- * Developers: 
-     * [wiki:#Topullanonymouslyfromgitdothefollowing Get the source]
-     * [wiki:#CommitAccess Commit access]
-     * [wiki:#DevelopmentCommunication Developer communication]
-     * [wiki:#DeveloperDocumentationExamples Developer Documentation and examples]
- * Translators:
-     * [wiki:#Translation Get involved in translating]
- * Testing latest versions:
-     * http://copr-fe.cloud.fedoraproject.org/coprs/james/yum-rawhide/ is a rebuild of the latest Fedora rawhide yum for older distros.
+* Developers: 
+** [[Home#to-pull-anonymously-from-git-do-the-following|Get the source]]
+** [[Home#commit-access|Commit access]]
+** [[Home#development-communication|Developer communication]]
+** [[Home#developer-documentationexamples|Developer Documentation and examples]]
+* Translators:
+** [[Home#Translation|Get involved in translating]]
+* Testing latest versions:
+** http://copr-fe.cloud.fedoraproject.org/coprs/james/yum-rawhide/ is a rebuild of the latest Fedora rawhide yum for older distros.
 
 === To pull anonymously from git do the following ===
-  * yum:
-
+* yum:
     {{{git clone }}}[http://yum.baseurl.org/gitweb?p=yum.git;a=shortlog git://yum.baseurl.org/yum.git]
 
   * yum-utils:
