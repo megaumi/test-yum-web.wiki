@@ -47,34 +47,34 @@ For some of the basic packaging operations, apt and yum are basically identical.
 
 These are "similar" operations, but there are some differences in how they act.
 
- * apt-cache show
-   * yum info
-   * repoquery -i
- * apt-get purge
-   * yum remove
- * apt-get dist-upgrade
-   * yum upgrade
-   * yum distro-sync
- * apt-get source
-   * yumdownloader --source
- * dpkg --get-selections
-   * yum-debug-dump
- * dpkg --set-selections
-   * yum-debug-restore
- * dpkg -S
-   * repoquery --installed -f
-   * rpm -qf 
- * apt-file search
-   * repoquery -f
-   * yum provides
-   * rpm -qf 
- * apt-get --simulate upgrade
-   * yum check-update
-   * yum --assumeno upgrade
- * apt-get --simulate install
-   * yum --assumeno install
- * sbuild
-   * mock
+* apt-cache show
+** yum info
+** repoquery -i
+* apt-get purge
+** yum remove
+* apt-get dist-upgrade
+** yum upgrade
+** yum distro-sync
+* apt-get source
+** yumdownloader --source
+* dpkg --get-selections
+** yum-debug-dump
+* dpkg --set-selections
+** yum-debug-restore
+* dpkg -S
+** repoquery --installed -f
+** rpm -qf 
+* apt-file search
+** repoquery -f
+** yum provides
+** rpm -qf 
+* apt-get --simulate upgrade
+** yum check-update
+** yum --assumeno upgrade
+* apt-get --simulate install
+** yum --assumeno install
+* sbuild
+** mock
 
 == Groups of packages ==
 
