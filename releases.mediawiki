@@ -10,22 +10,22 @@
 Find out what user level features are new in each version.  Note though that distribution packages often backport specific features to earlier versions; although these pages will give a starting point.
 * [[whatsnew/3.4.3|Summary of changes made for yum-3.4.3]]
 ** Older versions (3.4.z):
-*** [wiki:whatsnew/3.4.2 Summary of changes made for yum-3.4.2]
-*** [wiki:whatsnew/3.4.1 Summary of changes made for yum-3.4.1]
-*** [wiki:whatsnew/3.4.0 Summary of changes made for yum-3.4.0]
+*** [[whatsnew/3.4.2|Summary of changes made for yum-3.4.2]]
+*** [[whatsnew/3.4.1|Summary of changes made for yum-3.4.1]]
+*** [[whatsnew/3.4.0|Summary of changes made for yum-3.4.0]]
 ** Older versions (3.2.z):
-*** [wiki:whatsnew/3.2.29 Summary of changes made for yum-3.2.29]
-*** [wiki:whatsnew/3.2.28 Summary of changes made for yum-3.2.28]
-*** [wiki:whatsnew/3.2.27 Summary of changes made for yum-3.2.27]
-*** [wiki:whatsnew/3.2.26 Summary of changes made for yum-3.2.26]
-*** [wiki:whatsnew/3.2.25 Summary of changes made for yum-3.2.25]
-*** [wiki:whatsnew/3.2.24 Summary of changes made for yum-3.2.24]
-*** [wiki:whatsnew/3.2.23 Summary of changes made for yum-3.2.23]
-*** [wiki:whatsnew/3.2.22 Summary of changes made for yum-3.2.22]
-*** [wiki:whatsnew/3.2.21 Summary of changes made for yum-3.2.21]
-*** [wiki:whatsnew/3.2.20 Summary of changes made for yum-3.2.20]
+*** [[whatsnew/3.2.29|Summary of changes made for yum-3.2.29]]
+*** [[whatsnew/3.2.28|Summary of changes made for yum-3.2.28]]
+*** [[whatsnew/3.2.27|Summary of changes made for yum-3.2.27]]
+*** [[whatsnew/3.2.26|Summary of changes made for yum-3.2.26]]
+*** [[whatsnew/3.2.25|Summary of changes made for yum-3.2.25]]
+*** [[whatsnew/3.2.24|Summary of changes made for yum-3.2.24]]
+*** [[whatsnew/3.2.23|Summary of changes made for yum-3.2.23]]
+*** [[whatsnew/3.2.22|Summary of changes made for yum-3.2.22]]
+*** [[whatsnew/3.2.21|Summary of changes made for yum-3.2.21]]
+*** [[whatsnew/3.2.20|Summary of changes made for yum-3.2.20]]
 *** [http://yum.baseurl.org/gitweb?p=yum.git;a=shortlog;h=refs/heads/yum-3_2_X Full developer changes for yum-3.2.z]
 
 == What's new in yum-utils-1.1.z ==
 
-    * [http://yum.baseurl.org/gitweb?p=yum-utils.git;a=shortlog Full developer changes for yum-utils-1.1.z]
+* [http://yum.baseurl.org/gitweb?p=yum-utils.git;a=shortlog Full developer changes for yum-utils-1.1.z]
