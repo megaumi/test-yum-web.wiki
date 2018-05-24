@@ -19,53 +19,34 @@
 ===== Q. 4: How can I get yum to keep package "foo" at a certain version in a fashion similar to pinning provided by apt? =====
 
 '''A.''' There are several ways you can do this.  
-
- * One is to exclude it from your updates list. See man yum.conf for more details.
-
- * Another way to pin package "foo" to a certain version is to use the versionlock plugin.
+* One is to exclude it from your updates list. See man yum.conf for more details.
+* Another way to pin package "foo" to a certain version is to use the versionlock plugin.
 
 If you are using the latest Fedora (12) then the plugin can be installed using: 
-{{{
-yum install yum-plugin-versionlock
-}}}
-
+    yum install yum-plugin-versionlock
 
 To add files that you want version locked, use the following yum command:
-
-{{{
-yum versionlock <package-name>
-}}}
+    yum versionlock <package-name>
 
 you can also use wildcards:
-
-{{{
-yum versionlock <package-name>-*
-}}}
+    yum versionlock <package-name>-*
 
 This command line will add lines to: 
-{{{
-/etc/yum/pluginconf.d/versionlock.list
-}}}
+    /etc/yum/pluginconf.d/versionlock.list
 
 The config file uses the following format:
 EPOCH:NAME-VERSION-RELEASE.ARCH which can be obtained using:
-
-{{{
-rpm -q <package name> --queryformat "%{EPOCH}:%{NAME}-%{VERSION}-%{RELEASE}\n "
-}}}
-
+    rpm -q <package name> --queryformat "%{EPOCH}:%{NAME}-%{VERSION}-%{RELEASE}\n "
 
 If no EPOCH is specified in the package, then the number will be 0.
 
 Alternatively if you are using Redhat 5.4/Centos 5.4 or another OS
 that does not yet have the latest yum available you can use: 
-{{{
-yum install yum-versionlock
-}}}
+    yum install yum-versionlock
+
 This older version of the plug-in does not extend command line flags that you can pass to yum and the lock list must be edited manually.
 
-For a manual install the source can be obtained from the current git
-repository for yum which is
+For a manual install the source can be obtained from the current git repository for yum which is
 [http://yum.baseurl.org/gitweb]
 The files you need will be found in the ''yum-utils/plugins/versionlock''
 part of the git tree.
@@ -77,24 +58,23 @@ All files should be ''root.root'' with ''644'' permissions.
 
 ---- 
 
-===== Q. 5: I get an "[Errno -1] Header is not complete." error from yum - what the heck is going on? =====
+===== Q. 5: I get an "[Errno '-1'] Header is not complete." error from yum - what the heck is going on? =====
 
 '''A.''' It's probably a proxy somewhere between you and the repository.  You may not think that a proxy is in the way even though it really is.
 
 You can try doing a "trace" with this command:
-{{{
-echo -e "TRACE / HTTP/1.1\nHost:  yum-server.example.com\n\n"  | nc yum-server.example.com 80
-}}}
+    echo -e "TRACE / HTTP/1.1\nHost:  yum-server.example.com\n\n"  | nc yum-server.example.com 80
+
 Which should give you some more information about the network between you and the repository.  Also, be sure to replace yum-server.example.com with whatever your yum repository server is.  
 
 Another diagnosis step is to get the box off of that network (not always entirely possible, but port forwarding, VPN, or dialup can simulate the experience) and see if you still have the problem.
 
 The solutions to this problem are:
 
- 1. Get your proxy software/firmware updated so that it properly implements HTTP 1.1
- 2. Use an FTP repository, where byte ranges are more commonly supported by the proxy
- 3. Create a local mirror with rsync and then point your yum.conf to that local mirror
- 4. Don't use yum
+# Get your proxy software/firmware updated so that it properly implements HTTP 1.1
+# Use an FTP repository, where byte ranges are more commonly supported by the proxy
+# Create a local mirror with rsync and then point your yum.conf to that local mirror
+# Don't use yum
 
 ---- 
 
@@ -121,8 +101,7 @@ Yum 2.4.x provides a different error with the module import errors, so this will
 It also includes a directive to send the error to the mailing list.  Really, you should figure out what rpm provides the module that was missing and try to install that.  
 
 If you are getting a message that yum itself is the missing module then you probably installed it incorreclty (or installed the source rpm using make/make install).  If possible, find a prebuilt rpm that will work for your system like one from Fedora or CentOS.  Or, you can download the srpm and do a 
-
-rpmbuild --rebuild yum*.src.rpm
+    rpmbuild --rebuild yum*.src.rpm
 
 ---- 
 
@@ -153,11 +132,11 @@ rpmbuild --rebuild yum*.src.rpm
 
 If you really want to make your own yum repository, the command depends on the version of yum that you are going to use with this repository, but the method is basically the same.
 
-for 2.0.X or earlier:[[BR]]
-yum-arch /path/to/where/you/want/the/repo/made
+for 2.0.X or earlier:
+    yum-arch /path/to/where/you/want/the/repo/made
 
-for 2.2.x or later:[[BR]]
-createrepo /path/to/where/you/want/the/repo/made
+for 2.2.x or later:
+    createrepo /path/to/where/you/want/the/repo/made
 
 You may also be served by reading [http://createrepo.baseurl.org/] and even searching the yum list archives as described in question 10
 
@@ -168,7 +147,7 @@ You may also be served by reading [http://createrepo.baseurl.org/] and even sear
 
 ===== Q. 12: How can I get help? =====
 
-'''A.''' Well, you're on this page so that's a start.  And you've already passed most of the technical faqs and the advice on using Google to search the mailing list. If you've made it this far and haven't solved your problem you should know about the [http://yum.baseurl.org/#GetHelp support options.]  Basically, ask questions on the [http://lists.baseurl.org/mailman/listinfo/yum mailing list] and file bugs in [http://yum.baseurl.org/report trac]
+'''A.''' Well, you're on this page so that's a start.  And you've already passed most of the technical faqs and the advice on using Google to search the mailing list. If you've made it this far and haven't solved your problem you should know about the [http://yum.baseurl.org/#GetHelp support options.]  Basically, ask questions on the [http://lists.baseurl.org/mailman/listinfo/yum mailing list] and file bugs in [https://bugzilla.redhat.com/ Bugzilla]
 
 ---- 
 
@@ -180,9 +159,9 @@ You may also be served by reading [http://createrepo.baseurl.org/] and even sear
 
 ===== Q. 14: How can I tell yum to download a source package (i.e., a .src.rpm file)? =====
 
-'''A.''' The main yum program doesn't do this -- it's not within the scope of the program's design goals. But, since it's a very useful function, the {{{yumdownloader}}} program from the {{{yum-utils}}} package is available for doing this very thing. Simply run something like: {{{
+'''A.''' The main yum program doesn't do this -- it's not within the scope of the program's design goals. But, since it's a very useful function, the yumdownloader program from the yum-utils package is available for doing this very thing. Simply run something like:
   yumdownloader --source yum
-}}}
+
 and you'll get the yum src.rpm in your current directory.
 
 In order to keep yum's interface (and internal code) clean and straightforward, this will not be added to yum proper. And yumdownloader works well.
@@ -194,8 +173,7 @@ In order to keep yum's interface (and internal code) clean and straightforward, 
 ----
 
 ===== Q. 16: Can yum downgrade packages? =====
-'''A.''' Downgrades are tricky but in yum versions 3.2.27 and above it can do _some_ downgrades. They are not perfect and should be
-         used with care.
+'''A.''' Downgrades are tricky but in yum versions 3.2.27 and above it can do _some_ downgrades. They are not perfect and should be used with care.
 ----
 
 ==== Q. 17: Why does yum always seem to update the metadata on EVERY run? ====
