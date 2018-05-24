@@ -51,10 +51,10 @@ then we'll have reduced the number unnecessary file-list downloads by about 75%
 
 
 == complete repodata per-pkg ==
- - in a file or a directory of files so I can grab all of a certain kind of metadata for ONLY one pkg
+* in a file or a directory of files so I can grab all of a certain kind of metadata for ONLY one pkg
 
 == translations ==
-- provide a way  to break out summary/description into a structure that supports translations.
+* provide a way  to break out summary/description into a structure that supports translations.
 
 
 == potential structure ==
