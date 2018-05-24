@@ -63,7 +63,6 @@ Switch to the '''yum-utils-1_0_X''' branch
  
  git checkout yum-utils-1_0_X
 
-
 When you have changed to a local branch there is tracking a remote branch all the '''daily usage''' commands
 will work on that branch.
 
@@ -86,7 +85,7 @@ will work on that branch.
  
  git push origin branchname
 
-  Yes, this is backward as hell.
+Yes, this is backward as hell.
 
 == Created a patch with changes from a local branch to master ==
  
