@@ -41,6 +41,7 @@
 * Also ignore ENOTDIR in stat_f.
 
 === Developer stats. ===
+
  3.4.2 -  63 commits: Wed Jun 22 16:58:09 2011 -0400
  
  59 files changed, 66,155 insertions(+), 21,726 deletions(-)
