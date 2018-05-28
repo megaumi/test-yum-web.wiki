@@ -31,12 +31,12 @@ The yum history dbs are normally found in '''/var/lib/yum/history/'''
 ** with no arguments it will present a total summary of the current history database.
 ** example:
     
-        yum history summary glibc
-        Login user                 | Time                | Action(s)        | Altered 
-        -------------------------------------------------------------------------------
-        seth vidal <skvidal>       | Last 3 months       | E, I, O, U       |     1873
-        seth vidal <skvidal>       | Last 6 months       | I, U             |      154
-        seth vidal <skvidal>       | Last year           | Update           |       16
+      yum history summary glibc
+      Login user                 | Time                | Action(s)        | Altered 
+      -------------------------------------------------------------------------------
+      seth vidal <skvidal>       | Last 3 months       | E, I, O, U       |     1873
+      seth vidal <skvidal>       | Last 6 months       | I, U             |      154
+      seth vidal <skvidal>       | Last year           | Update           |       16
 ::        The first row of this chart says that in the last 3 months transactions involving the glibc pkg were performed which modified 1873 pkgs and involved Erase, Install, Obsolete and Update operations.
 
 * '''yum history package-list [pkgname...]'''
