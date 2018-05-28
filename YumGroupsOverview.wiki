@@ -8,29 +8,29 @@ This is the simplest method, and has the bare minimum features. You create a pac
 
 === Pros. ===
 
- * Has the bare minimum feature of being able to "install grp-foo" and get a bunch of packages installed.
+* Has the bare minimum feature of being able to "install grp-foo" and get a bunch of packages installed.
 
- * "install" does what the user expects.
+* "install" does what the user expects.
 
- * It's very easy to explain (it's just a package).
+* It's very easy to explain (it's just a package).
 
- * Extra feature: Allows packages to "require a group".
+* Extra feature: Allows packages to "require a group".
 
- * Extra feature: "yum upgrade" will automatically upgrade any installed groups, and install new packages.
+* Extra feature: "yum upgrade" will automatically upgrade any installed groups, and install new packages.
 
 === Cons. ===
 
- * Removing the group doesn't remove the packages, without outside help. Eg. "yum install git" && "yum remove git".
+* Removing the group doesn't remove the packages, without outside help. Eg. "yum install git" && "yum remove git".
 
- * If you install a "grp-foo", every package is a requirement. This means that removing any package from the group will immediately remove the group.
+* If you install a "grp-foo", every package is a requirement. This means that removing any package from the group will immediately remove the group.
 
- * Each group can only come from a single source. Eg. If you have two repos. A and B that both want to have a group called "mystuff" then you can only have a single package called "mystuff" and it has to come from either A or B.
+* Each group can only come from a single source. Eg. If you have two repos. A and B that both want to have a group called "mystuff" then you can only have a single package called "mystuff" and it has to come from either A or B.
 
- * The UI tends to be full of annoyingly leaky abstraction layers, Eg. "yum group info foo" is really repoquery -qr metagrp-foo. "yum remove metagrp-foo" is actually removing a group.
+* The UI tends to be full of annoyingly leaky abstraction layers, Eg. "yum group info foo" is really repoquery -qr metagrp-foo. "yum remove metagrp-foo" is actually removing a group.
 
- * rpmdb versions will be different depending on just if "a group" is installed or not, as most people think of groups as a way of dealing with packages it is bad to have "the same packages" but different rpmdb versions.
+* rpmdb versions will be different depending on just if "a group" is installed or not, as most people think of groups as a way of dealing with packages it is bad to have "the same packages" but different rpmdb versions.
 
- * Extra feature: Allows packages/groups to "require/conflict/obsolete" other groups.
+* Extra feature: Allows packages/groups to "require/conflict/obsolete" other groups.
 
 
 
@@ -43,19 +43,19 @@ The yum implementation is a little less simple, due to having "optional" lists o
 
 === Pros. ===
 
- * Has the pretty good features, as you can install or remove a group.
+* Has the pretty good features, as you can install or remove a group.
 
- * "install" does what the user expects, and "remove" does what the user wants more often than metapackages.
+* "install" does what the user expects, and "remove" does what the user wants more often than metapackages.
 
- * It's very easy to explain, if the user asks, as "yum install @foo" is the same as "yum install $(repoquery -gl foo).
+* It's very easy to explain, if the user asks, as "yum install @foo" is the same as "yum install $(repoquery -gl foo).
 
 === Cons. ===
 
- * "remove" when two groups contain the same package(s) is very unintuitive to the uninitiated. As is the general case when a group is "installed", that contains packages you already have, and then removed taking other packages with it. The failure case of "remove packages I didn't want removed" is thought of as much worse than "didn't remove any packages".
+* "remove" when two groups contain the same package(s) is very unintuitive to the uninitiated. As is the general case when a group is "installed", that contains packages you already have, and then removed taking other packages with it. The failure case of "remove packages I didn't want removed" is thought of as much worse than "didn't remove any packages".
 
- * If you install a "foo", every package is a requirement. This means that removing any package from the group will immediately (silently) remove the group (but leave all the other packages installed.
+* If you install a "foo", every package is a requirement. This means that removing any package from the group will immediately (silently) remove the group (but leave all the other packages installed.
 
- * "yum upgrade" doesn't install packages added to installed groups (in theory this is possible, but it's complicated).
+* "yum upgrade" doesn't install packages added to installed groups (in theory this is possible, but it's complicated).
 
 
 == Groups are stored objects, defined by repos. ==
@@ -64,27 +64,27 @@ This is kind of a merge of metapackages and simple groups, we have the same mapp
 
 === Pros. ===
 
- * remove, as well as install, does what the users expect. install followed immediately by remove will work the same as "yum history undo last".
+* remove, as well as install, does what the users expect. install followed immediately by remove will work the same as "yum history undo last".
 
- * Don't need to access the repos. (and thus. the network) to perform "yum group remove"
+* Don't need to access the repos. (and thus. the network) to perform "yum group remove"
 
- * You can install a group, but leave out a member (or even mark it to not be installed in the first place). And it's not reinstalled.
+* You can install a group, but leave out a member (or even mark it to not be installed in the first place). And it's not reinstalled.
 
- * "yum group upgrade" can install new members of the group, without forcing the install of unneeded members.
+* "yum group upgrade" can install new members of the group, without forcing the install of unneeded members.
 
- * "yum upgrade" will upgrade all groups.
+* "yum upgrade" will upgrade all groups.
 
 === Cons. ===
 
- * Installed packages now have 2 states: installed, installed as part of group XYZ.
+* Installed packages now have 2 states: installed, installed as part of group XYZ.
 
- * Users have to actively manage these installed groups, changing a packages state or blacklisting a package from being installed by a group.
+* Users have to actively manage these installed groups, changing a packages state or blacklisting a package from being installed by a group.
 
- * the groups data now needs to be downloaded a lot more often (most notably anytime "yum upgrade" is run).
+* the groups data now needs to be downloaded a lot more often (most notably anytime "yum upgrade" is run).
 
- * This is the hardest to explain to new users, even though it mostly does what they expect.
+* This is the hardest to explain to new users, even though it mostly does what they expect.
 
- * We are storing more data outside of the rpmdb that is really part of the transaction.
+* We are storing more data outside of the rpmdb that is really part of the transaction.
 
 = Dealing with the objects =
 
@@ -92,15 +92,15 @@ Note that as you move to groups as an object there are times when you have to de
 
 Currently the "best" way to do this is with a bunch of yum commands that start with "mark" under the groups subcommand. Eg.
 
- *    yum group mark-install foo
+*    yum group mark-install foo
 
 will make yum believe that a group object is installed without a transaction (or altering any packages).
 
- *    yum group mark-remove foo
+*    yum group mark-remove foo
 
 will make yum believe that a group object is not installed without a transaction (or altering any packages).
 
- *    yum group mark-packages foo pkgA pkgB...
+*    yum group mark-packages foo pkgA pkgB...
 
 will make yum believe that "pkgA pkgB..." were installed as part of the group "foo".
 
@@ -127,18 +127,16 @@ With this you basically get the worst parts of simple groups and metapackages, w
 This tweaks groups as stored objects so that packages can belong to more than a single group, and "yum group remove foo" will only remove packages that belong to just that group. The problem is that this is significantly more complicated to implement, and for the user the grasp. Also while there are cases where you'd want this to happen there are cases where you don't, and it's far from obvious which of those two cases are more common.
 To understand one problem with this think about this set of yum operations:
 
-{{{
-install @group -pkg
-install pkg
-group remove group
-}}}
+ 
+ install @group -pkg
+ install pkg
+ group remove group
 
 ...now when yum performs the "remove group" operation "pkg" should still be installed (because it wasn't part of the group) and with groups as stored objects that is true. Now to change the above operations slightly:
 
-{{{
-group install group1
-group install group2
-group remove  group1
-}}}
+ 
+ group install group1
+ group install group2
+ group remove  group1
 
 ...comparing to the previous example it's "obvious" that all of "group1" should be removed in this case.
