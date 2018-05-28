@@ -1,0 +1,8 @@
+This was a quick bug fix for [[whatsnew-3.2.9|yum-3.2.9]] which was basically broken.
+
+== User Interface changes ==
+*   Add nice help command
+*   Fix Group MD downloads.
+
+ 3.2.10 -   5 commits: Thu Jan 24 23:50:09 2008 -0500
+ 5 files changed,     71 insertions(+),    13 deletions(-)
